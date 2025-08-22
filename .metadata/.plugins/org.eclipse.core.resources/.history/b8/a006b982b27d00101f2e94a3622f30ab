@@ -1,0 +1,78 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="TestNGTasks" parallel="false">
+
+	 <test name="Suite">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.HomeTest"/>
+        </classes>
+    </test>
+   
+    <test name="ParamTest">
+        <parameter name="url" value="https://google.com"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="tests.ParamTest"/>
+        </classes>
+    </test>
+
+
+    <test name="DependencyTest">
+        <classes>
+            <class name="tests.DependencyTest"/>
+        </classes>
+    </test>
+
+
+    <test name="MultiThreadTest">
+        <classes>
+            <class name="tests.MultiThreadTest"/>
+        </classes>
+    </test>
+
+ 
+    <test name="ExtentReportTest">
+        <classes>
+            <class name="tests.ExtentReportTest"/>
+        </classes>
+    </test>
+
+ 
+    <test name="AssertionsTest">
+        <classes>
+            <class name="tests.AssertionsTest"/>
+        </classes>
+    </test>
+    
+	 <!-- Chrome Test -->
+    <test name="LoginTestChrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="tests.CrossBrowserLoginTest"/>
+        </classes>
+    </test>
+
+    <!-- Firefox Test -->
+    <test name="LoginTestFirefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="tests.CrossBrowserLoginTest"/>
+        </classes>
+    </test>
+    
+	  <test name="LoginWithDataProvider">
+        <classes>
+            <class name="tests.DataProviderLoginTest"/>
+        </classes>
+    </test>
+    
+    <listeners>
+        <listener class-name="tests.MyListener"/>
+    </listeners>
+
+    <test name="LoginTestWithListener">
+        <classes>
+            <class name="tests.CrossBrowserLoginTest"/>
+        </classes>
+    </test>
+</suite>

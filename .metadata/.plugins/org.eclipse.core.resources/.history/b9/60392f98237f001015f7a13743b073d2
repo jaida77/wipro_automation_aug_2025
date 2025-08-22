@@ -1,0 +1,51 @@
+package tasks;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class task2_3 {
+    public static void main(String[] args) {
+        try {
+            // Set path to your chromedriver.exe
+            System.setProperty("webdriver.chrome.driver", "C:\\Users\\Lenovo\\Desktop\\WebDriver\\chromedriver.exe");
+
+            // Launch browser
+            WebDriver driver = new ChromeDriver();
+            driver.manage().window().maximize();
+
+            // Navigate to W3Schools Forms page
+            driver.get("https://www.w3schools.com/html/html_forms.asp");
+
+            // Switch to the form inside iframe
+            driver.switchTo().frame(driver.findElement(By.xpath("//iframe[@id='iframeResult']")));
+
+            // Enter first name
+            WebElement firstName = driver.findElement(By.name("fname"));
+            firstName.clear();
+            firstName.sendKeys("John");
+
+            // Enter last name
+            WebElement lastName = driver.findElement(By.name("lname"));
+            lastName.clear();
+            lastName.sendKeys("Doe");
+
+            // Click submit button
+            WebElement submitButton = driver.findElement(By.xpath("//*[@id=\"main\"]/div[3]/div/form/input[3]"));
+            submitButton.click();
+
+            // Validate new page contains entered data
+            String pageSource = driver.getPageSource();
+            if (pageSource.contains("John") && pageSource.contains("Doe")) {
+                System.out.println("✅ Test Passed! Entered data is displayed.");
+            } else {
+                System.out.println("❌ Test Failed! Data not displayed.");
+            }
+
+            driver.quit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

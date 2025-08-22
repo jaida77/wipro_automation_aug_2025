@@ -1,0 +1,53 @@
+package tasks;
+
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+public class task2_1 {
+    public static void main(String[] args) {
+
+        // Setup ChromeDriver using WebDriverManager
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            // Navigate to the OrangeHRM login page
+            driver.get("https://opensource-demo.orangehrmlive.com");
+
+            // Maximize the browser
+            driver.manage().window().maximize();
+
+            // Enter username
+            WebElement username = driver.findElement(By.id("txtUsername"));
+            username.sendKeys("Admin");
+
+            // Enter password
+            WebElement password = driver.findElement(By.id("txtPassword"));
+            password.sendKeys("admin123");
+
+            // Click on Login button
+            WebElement loginButton = driver.findElement(By.id("btnLogin"));
+            loginButton.click();
+
+            // Validate title
+            String expectedTitle = "OrangeHRM";
+            String actualTitle = driver.getTitle();
+
+            if (expectedTitle.equals(actualTitle)) {
+                System.out.println("✅ Login Successful! Title matched: " + actualTitle);
+            } else {
+                System.out.println("❌ Login Failed! Expected: " + expectedTitle + ", but got: " + actualTitle);
+            }
+
+        } catch (Exception e) {
+            System.out.println("⚠️ Test Failed with Exception: " + e.getMessage());
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}

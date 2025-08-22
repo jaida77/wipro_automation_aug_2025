@@ -1,0 +1,122 @@
+//package tests;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.chrome.ChromeDriver;
+//import org.openqa.selenium.firefox.FirefoxDriver;
+//import org.testng.annotations.AfterTest;
+//import org.testng.annotations.BeforeTest;
+//import org.testng.annotations.Parameters;
+//import org.testng.annotations.Test;
+//
+//public class CrossBrowserTest {
+//    WebDriver driver;
+//
+//    @Parameters("browser")
+//    @BeforeTest
+//    public void setup(String browser) {
+//        System.out.println("Trying to launch browser: " + browser);
+//
+//        try {
+//            if (browser.equalsIgnoreCase("chrome")) {
+//                System.setProperty("webdriver.chrome.driver", "C:\\Users\\Lenovo\\Desktop\\WebDriver\\chromedriver.exe");
+//                org.openqa.selenium.chrome.ChromeOptions options = new org.openqa.selenium.chrome.ChromeOptions();
+//                options.setBinary("C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe");
+//
+//                driver = new ChromeDriver(options);
+//                System.out.println(" Chrome launched successfully.");
+//
+//            } else if (browser.equalsIgnoreCase("firefox")) {
+//
+//                System.setProperty("webdriver.gecko.driver", "C:\\Users\\Lenovo\\Desktop\\WebDriver\\geckodriver.exe");
+//                org.openqa.selenium.firefox.FirefoxOptions options = new org.openqa.selenium.firefox.FirefoxOptions();
+//                options.setBinary("C:\\Program Files\\Mozilla Firefox\\firefox.exe");
+//
+//                driver = new FirefoxDriver(options);
+//                System.out.println(" Firefox launched successfully.");
+//
+//            } else {
+//                System.out.println(" Unsupported browser: " + browser);
+//            }
+//        } catch (Exception e) {
+//            System.out.println(" Failed to launch " + browser + ": " + e.getMessage());
+//        }
+//    }
+//
+//    @Test
+//    public void openGoogle() {
+//        if (driver != null) {
+//            driver.get("https://www.google.com");
+//            System.out.println("Opened Google in: " + driver.getClass().getSimpleName());
+//        } else {
+//            System.out.println(" Test skipped because driver was not initialized.");
+//        }
+//    }
+//
+//    @AfterTest
+//    public void tearDown() {
+//        if (driver != null) {
+//            driver.quit();
+//            System.out.println("Closed browser.");
+//        }
+//    }
+//}
+
+package tests;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Parameters;
+import org.testng.annotations.Test;
+
+public class CrossBrowserLoginTest {
+
+    WebDriver driver;
+
+    @Parameters("browser")
+    @BeforeTest
+    public void setup(String browser) {
+        if(browser.equalsIgnoreCase("chrome")) {
+            System.setProperty("webdriver.chrome.driver","C:\\Users\\Lenovo\\Desktop\\WebDriver\\chromedriver.exe");
+            driver = new ChromeDriver();
+        } else if(browser.equalsIgnoreCase("firefox")) {
+            System.setProperty("webdriver.gecko.driver", "C:\\Users\\Lenovo\\Desktop\\WebDriver\\geckodriver.exe");
+            FirefoxOptions options = new FirefoxOptions();
+            options.setBinary("C:/Program Files/Mozilla Firefox/firefox.exe"); // path to Firefox exe
+
+            driver = new FirefoxDriver(options);
+        }
+        driver.manage().window().maximize();
+        driver.get("https://the-internet.herokuapp.com/login");
+    }
+
+    @Test
+    public void loginTest() throws InterruptedException {
+        WebElement username = driver.findElement(By.id("username"));
+        WebElement password = driver.findElement(By.id("password"));
+        WebElement loginBtn = driver.findElement(By.cssSelector("button.radius"));
+
+        username.sendKeys("tomsmith");
+        password.sendKeys("SuperSecretPassword!");
+        loginBtn.click();
+
+        Thread.sleep(2000); // wait for login response
+
+        WebElement successMsg = driver.findElement(By.id("flash"));
+        if(successMsg.isDisplayed()) {
+            System.out.println("Login successful on " + driver.getClass().getSimpleName());
+        } else {
+            System.out.println("Login failed on " + driver.getClass().getSimpleName());
+        }
+    }
+
+    @AfterTest
+    public void tearDown() {
+        driver.quit();
+    }
+}
+

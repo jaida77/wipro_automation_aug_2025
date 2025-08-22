@@ -1,0 +1,49 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="TestNGTasks" parallel="tests" thread-count="2">
+    <test name="ParamTest">
+        <parameter name="url" value="https://google.com"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="tests.ParamTest"/>
+        </classes>
+    </test>
+
+    <test name="DependencyTest">
+        <classes>
+            <class name="tests.DependencyTest"/>
+        </classes>
+    </test>
+
+    <test name="MultiThreadTest">
+        <classes>
+            <class name="tests.MultiThreadTest"/>
+        </classes>
+    </test>
+
+    <test name="ExtentReportTest">
+        <classes>
+            <class name="tests.ExtentReportTest"/>
+        </classes>
+    </test>
+
+	<test name="AssertionsTest">
+        <classes>
+            <class name="tests.AssertionsTest"/>
+        </classes>
+    </test>
+    
+    <test name="CrossBrowserTest-Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="tests.CrossBrowserTest"/>
+        </classes>
+    </test>
+
+    <test name="CrossBrowserTest-Firefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="tests.CrossBrowserTest"/>
+        </classes>
+    </test>
+    
+</suite>

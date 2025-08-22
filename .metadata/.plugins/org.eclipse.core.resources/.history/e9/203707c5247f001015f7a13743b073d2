@@ -1,0 +1,49 @@
+package tasks;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class task2_4 {
+    public static void main(String[] args) throws InterruptedException {
+        // Setup ChromeDriver
+        WebDriver driver = new ChromeDriver();
+
+        // Open W3Schools form page
+        driver.get("https://www.w3schools.com/html/html_forms.asp");
+
+        // Maximize browser window
+        driver.manage().window().maximize();
+
+        // Locate the First Name field
+        WebElement firstName = driver.findElement(By.id("fname"));
+
+        // Enter initial value
+        firstName.sendKeys("OldName");
+        Thread.sleep(2000); // Just to see before clearing
+
+        // Clear and enter new value
+        firstName.clear();
+        firstName.sendKeys("NewName");
+
+        // Locate Last Name field
+        WebElement lastName = driver.findElement(By.name("lname"));
+        lastName.sendKeys("Testing");
+
+        // Click Submit button
+        WebElement submitBtn = driver.findElement(By.xpath("//input[@type='submit']"));
+        submitBtn.click();
+
+        // Validate by checking if new value is displayed in the result page URL
+        String currentUrl = driver.getCurrentUrl();
+        if (currentUrl.contains("NewName")) {
+            System.out.println("✅ Correct value submitted: " + currentUrl);
+        } else {
+            System.out.println("❌ Incorrect value submitted. URL: " + currentUrl);
+        }
+
+        // Close browser
+        driver.quit();
+    }
+}

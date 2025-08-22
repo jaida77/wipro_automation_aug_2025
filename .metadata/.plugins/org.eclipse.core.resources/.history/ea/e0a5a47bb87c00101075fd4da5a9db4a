@@ -1,0 +1,52 @@
+package tasks;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class task8 {
+    public static void main(String[] args) {
+        // Initialize Chrome browser
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            // Open OrangeHRM demo site
+            driver.get("https://opensource-demo.orangehrmlive.com/");
+
+            // Maximize browser window
+            driver.manage().window().maximize();
+
+            // Locate username and password fields
+            WebElement username = driver.findElement(By.name("username"));
+            WebElement password = driver.findElement(By.name("password"));
+            WebElement loginBtn = driver.findElement(By.xpath("//button[@type='submit']"));
+
+            // Enter credentials
+            username.sendKeys("Admin");
+            password.sendKeys("admin123");
+            loginBtn.click();
+
+            // Wait for a short while to load the next page
+            Thread.sleep(3000); // (Better: use WebDriverWait instead of Thread.sleep)
+
+            // Get the page title
+            String actualTitle = driver.getTitle();
+            String expectedTitle = "OrangeHRM";
+
+            // Validation
+            if (actualTitle.equals(expectedTitle)) {
+                System.out.println(" Title Validation Passed: " + actualTitle);
+            } else {
+                System.out.println(" Title Validation Failed");
+                System.out.println("Expected: " + expectedTitle);
+                System.out.println("Actual: " + actualTitle);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            // Close the browser
+            driver.quit();
+        }
+    }
+}

@@ -1,0 +1,42 @@
+package tasks;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import java.util.List;
+
+public class task12 {
+    public static void main(String[] args) throws InterruptedException {
+        // Set path to chromedriver if needed (optional if you use WebDriverManager)
+    	System.setProperty("webdriver.chrome.driver", 
+    		    "C:\\Users\\Lenovo\\Desktop\\WebDriver\\chromedriver-win64\\chromedriver.exe");
+
+        // Launch Chrome
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        // Open OrangeHRM Demo site
+        driver.get("https://opensource-demo.orangehrmlive.com/");
+
+        // Login first (otherwise no dashboard)
+        driver.findElement(By.name("username")).sendKeys("Admin");
+        driver.findElement(By.name("password")).sendKeys("admin123");
+        driver.findElement(By.className("orangehrm-login-button")).click();
+
+        // Small wait for page to load
+        Thread.sleep(3000);
+
+        // Find all hyperlinks by <a> tag
+        List<WebElement> links = driver.findElements(By.tagName("a"));
+
+        // Print total and each link text + URL
+        System.out.println("Total hyperlinks: " + links.size());
+        for (WebElement link : links) {
+            System.out.println("Link Text: " + link.getText() + " | URL: " + link.getAttribute("href"));
+        }
+
+        // Close browser
+        driver.quit();
+    }
+}
+

@@ -1,0 +1,99 @@
+//package com.example.alerts;
+//
+//import java.time.Duration;
+//import java.util.Set;
+//
+//import org.openqa.selenium.By;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.chrome.ChromeDriver;
+//
+//public class TabDemo {
+//
+//	public static void main(String[] args) {
+//		// TODO Auto-generated method stub
+//		  WebDriver driver = new ChromeDriver();
+//	      driver.manage().window().maximize();
+//	      driver.manage().timeouts().implicitlyWait(Duration.ofMillis(5000));
+//	      
+//	      //open a page with prompt alert
+//	      driver.get("https://www.selenium.dev/selenium/web/window_switching_tests/simple_page.html");
+//	      driver.findElement(By.xpath("//*[@id=\\\"a-link-that-opens-a-new-window\\\"]"));
+//	      String w= driver.getWindowHandle();
+//	      Set<String> windows= driver.getWindowHandles();
+//	      for(String s: windows) {
+//	    	  driver.switchTo().window(s);
+//	    	  WebElement ele= driver.findElement(By.xpath("/html/body/div"));
+//	    	  System.out.println("new tab: " + ele.getText());
+//	      }
+//	      
+//	      driver.switchTo().window(w);
+//	      WebElement ele_frame=driver.findElement(By.name("myframe"));
+//	      driver.switchTo().frame(ele_frame);
+//	      driver.manage().timeouts().implicitlyWait(Duration.ofMillis(5000));
+//	      WebElement ele1= driver.findElement(By.xpath("/html/body/div"));
+//		  System.out.println("main tab: " + ele1.getText());
+//	      
+//	}
+//
+//}
+package com.example.alerts;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class TabDemo {
+
+    public static void main(String[] args) {
+        // Launch Chrome
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
+        // Open the test page
+        driver.get("https://www.selenium.dev/selenium/web/window_switching_tests/simple_page.html");
+
+        // Click on link that opens a new window
+        WebElement link = driver.findElement(By.id("a-link-that-opens-a-new-window"));
+        link.click();
+
+        // Store parent window handle
+        String parentWindow = driver.getWindowHandle();
+
+        // Get all open window handles
+        Set<String> windows = driver.getWindowHandles();
+
+        // Switch to new window and print its content
+        for (String window : windows) {
+            if (!window.equals(parentWindow)) {
+                driver.switchTo().window(window);
+                WebElement ele = driver.findElement(By.xpath("/html/body/div"));
+                System.out.println("New tab text: " + ele.getText());
+                driver.close(); // Close new tab
+            }
+        }
+
+        // Switch back to parent window
+        driver.switchTo().window(parentWindow);
+
+        // Switch into frame
+        WebElement frameElement = driver.findElement(By.name("myframe"));
+        driver.switchTo().frame(frameElement);
+
+        // Get text inside the frame
+        WebElement frameText = driver.findElement(By.xpath("/html/body/div"));
+        System.out.println("Frame text: " + frameText.getText());
+
+        // Exit from frame back to main content
+        driver.switchTo().defaultContent();
+
+        // Close browser
+        driver.quit();
+    }
+}
+

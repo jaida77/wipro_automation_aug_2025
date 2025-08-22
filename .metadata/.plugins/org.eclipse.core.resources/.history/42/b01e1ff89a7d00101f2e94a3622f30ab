@@ -1,0 +1,41 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="TestNGSuite" parallel="tests" thread-count="2">
+
+    <!-- Parameterized Test -->
+    <test name="ParamTest">
+        <parameter name="url" value="https://google.com"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="tests.ParamTest"/>
+        </classes>
+    </test>
+
+    <!-- Dependency Test -->
+    <test name="DependencyTest">
+        <classes>
+            <class name="tests.DependencyTest"/>
+        </classes>
+    </test>
+
+    <!-- MultiThread Test -->
+    <test name="MultiThreadTest">
+        <classes>
+            <class name="tests.MultiThreadTest"/>
+        </classes>
+    </test>
+
+    <!-- Extent Report Test -->
+    <test name="ExtentReportTest">
+        <classes>
+            <class name="tests.ExtentReportTest"/>
+        </classes>
+    </test>
+
+    <!-- Parallel Browser Test (Chrome + Firefox from your ParallelTest.java) -->
+    <test name="ParallelTest">
+        <classes>
+            <class name="paralleltest.ParallelTest"/>
+        </classes>
+    </test>
+
+</suite>

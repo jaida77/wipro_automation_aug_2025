@@ -1,0 +1,39 @@
+package tasks;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class task2_5 {
+    public static void main(String[] args) throws InterruptedException {
+        // Set ChromeDriver path (only needed if not in PATH)
+        System.setProperty("webdriver.chrome.driver", "chromedriver.exe");
+
+        WebDriver driver = new ChromeDriver();
+        driver.manage().window().maximize();
+
+        // Open URL
+        driver.get("https://itera-qa.azurewebsites.net/home/automation");
+
+        // Locate Monday checkbox
+        WebElement mondayCheckbox = driver.findElement(By.id("monday"));
+
+        // Select if not already selected
+        if (!mondayCheckbox.isSelected()) {
+            mondayCheckbox.click();
+        }
+
+        // Validation
+        if (mondayCheckbox.isSelected()) {
+            System.out.println("✅ Checkbox 'Monday' is selected - Test Passed");
+        } else {
+            System.out.println("❌ Checkbox 'Monday' is not selected - Test Failed");
+        }
+
+        // Small wait to view result
+        Thread.sleep(2000);
+
+        driver.quit();
+    }
+}
